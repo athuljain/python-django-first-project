@@ -1,5 +1,7 @@
 
+{% extends "base.html" %}
 
+{% comment %} 
 
 {% extends "base.html" %}
 
@@ -8,5 +10,29 @@ doctors
 {% endblock %}
 
 {% block content %}
-<h1>Doctors Page</h1>
+<h1>Our Doctors</h1>
+{% for d in doctors %}
+<h1>{{d.doc_name}}</h1>
+
+{% endblock %} {% endcomment %}
+
+
+{% block content %}
+<h1>Meet Our Doctors</h1>
+<hr />
+
+{% for d in docs %}
+<div style="margin-bottom: 25px; padding: 15px; border-bottom: 1px solid #eee;">
+    <h2 style="color: #2c3e50; margin-bottom: 5px;">Dr. {{ d.doc_name }}</h2>
+    <p style="color: #00bcd4; font-weight: bold; margin-bottom: 5px;">{{ d.doc_spec }}</p>
+    
+    {% if d.doc_image %}
+        <!-- Because you configured your media urls earlier, images will render perfectly! -->
+        <img src="{{ d.doc_image.url }}" alt="{{ d.doc_name }}" style="max-width: 200px; border-radius: 8px;" />
+    {% endif %}
+</div>
+{% empty %}
+    <p>No doctors available at the moment.</p>
+{% endfor %}
+
 {% endblock %}
