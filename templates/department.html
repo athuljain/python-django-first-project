@@ -1,4 +1,7 @@
+{% extends "base.html" %}
 
+
+{% comment %} 
 
 
 {% extends "base.html" %}
@@ -8,5 +11,74 @@ department
 {% endblock %}
 
 {% block content %}
-<h1>Department</h1>
+<h1>Our Departments</h1>
+<hr />
+<div>
+{% for d in  dept %}
+<h1>{{d.dep_name}}</h1>
+<h1>{{d.dep_description}}</h1>
+{% endfor %}
+
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+{% block title %}
+Our Departments
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">Our Departments</h1>
+        <p class="lead text-muted">Discover the specialized care and services we offer.</p>
+        <hr class="w-25 mx-auto text-primary" style="height: 3px;">
+    </div>
+
+    <!-- Responsive Grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for d in dept %}
+        <div class="col">
+            <!-- Card component that stretches to equal height -->
+            <div class="card h-100 shadow-sm border-0 bg-light rounded-3 transition-hover">
+                <div class="card-body p-4">
+                    <!-- Icon placeholder / Visual cue -->
+                    <div class="d-inline-block bg-primary text-white rounded-circle p-3 mb-3">
+                        <i class="bi bi-heart-pulse fs-4"></i> <!-- Assumes Bootstrap Icons; fallback to text if not loaded -->
+                    </div>
+                    
+                    <!-- Department Name -->
+                    <h3 class="card-title h5 fw-semibold text-dark mb-3">
+                        {{ d.dep_name }}
+                    </h3>
+                    
+                    <!-- Department Description -->
+                    <p class="card-text text-secondary lh-base">
+                        {{ d.dep_description }}
+                    </p>
+                </div>
+                
+                <!-- Optional Footer Action -->
+                <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0">
+                    <a href="/booking" class="btn btn-outline-primary btn-sm rounded-pill w-100">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <!-- Fallback if no departments are found in the database -->
+        <div class="col-12 text-center my-5">
+            <div class="alert alert-info py-4" role="alert">
+                <h4 class="alert-heading fw-bold">No Departments Found</h4>
+                <p class="mb-0 text-muted">We are currently setting up our medical departments. Please check back soon!</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 {% endblock %}
