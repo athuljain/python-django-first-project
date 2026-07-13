@@ -8,5 +8,19 @@ booking
 {% endblock %}
 
 {% block content %}
-<h1>Booking Page</h1>
+<div class="booking-container">
+    <h1>Book an Appointment</h1>
+    
+ 
+    <form method="POST">
+        <!-- CRITICAL: Security token required by Django for all POST forms -->
+        {% csrf_token %}
+        
+        <!-- Corrected the syntax to .as_p -->
+        {{ form.as_p }}
+        
+        <!-- Added a submit button so the user can send the form -->
+        <button type="submit" class="btn btn-primary">Submit Booking</button>
+    </form>
+</div>
 {% endblock %}
