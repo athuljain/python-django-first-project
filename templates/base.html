@@ -32,26 +32,51 @@
         
         <div
           class="collapse navbar-collapse justify-content-center col-md-8 navbar-collapse-3">
-          <ul class="navbar-nav justify-content-center  fw-bold">
-            <li class="nav-item active">
-              <a class="nav-link text-white" href="{% url 'home' %}">Home </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-white" href="{% url 'about' %}">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-white" href="{% url 'booking' %}">Booking</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-white" href="{% url 'doctors' %}">Doctors</a>
-            </li>
-			 <li class="nav-item">
-              <a class="nav-link text-white" href="{% url 'department' %}">Departments</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-white" href="{% url 'contact' %}">Contact Us</a>
-            </li>
-          </ul>
+          <ul class="navbar-nav justify-content-center fw-bold">
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'home' %}">Home</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'about' %}">About</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'booking' %}">Booking</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'doctors' %}">Doctors</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'department' %}">Departments</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'contact' %}">Contact Us</a>
+  </li>
+
+  <!-- Conditional Login/Logout Options -->
+ {% if user.is_authenticated %}
+  <li class="nav-item bg-dark rounded px-2 ms-md-3 d-flex align-items-center">
+    <span class="nav-link text-warning mb-0">Hello, {{ user.username }}</span>
+  </li>
+  
+  <!-- FIX: Convert the anchor tag into a POST form submission -->
+  <li class="nav-item d-flex align-items-center ms-md-2">
+    <form action="{% url 'logout' %}" method="POST" class="d-inline m-0 p-0">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-link nav-link text-white-50 border-0 bg-transparent m-0 p-2 fw-bold" style="text-decoration: none;">
+        Logout
+      </button>
+    </form>
+  </li>
+  
+{% else %}
+  <li class="nav-item ms-md-3">
+    <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link text-white" href="{% url 'register' %}">Register</a>
+  </li>
+{% endif %}
+</ul>
         </div>
         
       </div>

@@ -1,5 +1,7 @@
 from django import forms
 from .models import Booking
+from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
 
 
 
@@ -23,3 +25,10 @@ class BookingForm(forms.ModelForm):
 
         }
     
+
+class PatientRegisterForm(UserCreationForm):
+    email = forms.EmailField(required=True, label="Patient Email")
+
+    class Meta:
+        model = User
+        fields = ['username', 'email']
