@@ -1,26 +1,109 @@
-
-
-
 {% extends "base.html" %}
 
 {% block title %}
-booking
+Booking
 {% endblock %}
 
 {% block content %}
+{% load crispy_forms_tags %}
+
+<!-- If Bootstrap CSS isn't already loaded in your base.html, uncomment the line below: -->
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"> -->
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <!-- Styled Card Container with a subtle shadow and clean borders -->
+            <div class="card shadow-lg border-0 rounded-lg">
+                
+                <!-- Card Header with a soft medical blue gradient -->
+                <div class="card-header text-white text-center py-4" style="background: linear-gradient(135deg, #007bff, #0056b3); border-radius: 0.3rem 0.3rem 0 0;">
+                    <h2 class="font-weight-bold mb-1">Book an Appointment</h2>
+                    <p class="mb-0 text-white-50 small">Fill out the form below to secure your consultation</p>
+                </div>
+                
+                <!-- Card Body containing the Form -->
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Django Crispy Form handles Bootstrap styles natively -->
+                        <div class="mb-4">
+                            {{ form|crispy }}
+                        </div>
+                        
+                        <!-- Sleek, full-width Action Button -->
+                        <button type="submit" class="btn btn-primary btn-block btn-lg font-weight-bold shadow-sm transition-hover">
+                            Confirm Appointment
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Card Footer with helpful assistance text -->
+                <div class="card-footer text-center bg-light py-3">
+                    <span class="text-muted small">Need help? Contact our support team at support@hospital.com</span>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Extra CSS styling to add slick interactions and hover transitions -->
+<style>
+    body {
+        background-color: #f4f7f6; /* Soft, light background to make the white card pop */
+    }
+    
+    .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    /* Make the submit button feel responsive on hover */
+    .transition-hover {
+        transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .transition-hover:hover {
+        transform: translateY(-1px);
+        background-color: #0056b3;
+    }
+    .transition-hover:active {
+        transform: translateY(1px);
+    }
+
+    /* Style crispy forms inputs to look cleaner */
+    .form-control {
+        border-radius: 6px;
+        padding: 10px 15px;
+        border-color: #ced4da;
+    }
+    .form-control:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+    }
+</style>
+{% endblock %}
+
+{% comment %} {% extends "base.html" %}
+
+{% block title %}
+Booking
+{% endblock %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+
 <div class="booking-container">
     <h1>Book an Appointment</h1>
     
- 
     <form method="POST">
-        <!-- CRITICAL: Security token required by Django for all POST forms -->
         {% csrf_token %}
         
-        <!-- Corrected the syntax to .as_p -->
-        {{ form.as_p }}
+        <!-- This is perfect as-is; crispy handles the rendering beautifully -->
+        {{ form|crispy }}
         
-        <!-- Added a submit button so the user can send the form -->
         <button type="submit" class="btn btn-primary">Submit Booking</button>
     </form>
 </div>
-{% endblock %}
+{% endblock %} {% endcomment %}
