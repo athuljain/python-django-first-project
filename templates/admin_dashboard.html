@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Hospital Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Hospital Management Panel</h2>
+        <div>
+            <a href="{% url 'add_department' %}" class="btn btn-outline-primary me-2">+ Add Department</a>
+            <a href="{% url 'add_doctor' %}" class="btn btn-primary">+ Add Doctor</a>
+        </div>
+    </div>
+
+    <!-- Metrics Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow border-0 p-3">
+                <h5>Total Appointments</h5>
+                <h2 class="fw-bold mb-0">{{ total_bookings }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow border-0 p-3">
+                <h5>Active Doctors</h5>
+                <h2 class="fw-bold mb-0">{{ total_doctors }}</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white shadow border-0 p-3">
+                <h5>Departments</h5>
+                <h2 class="fw-bold mb-0">{{ total_departments }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management Tables for Doctors and Departments -->
+    <div class="row g-4 mb-4">
+        <!-- Departments Panel -->
+        <div class="col-md-6">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-secondary text-white fw-bold">Manage Departments</div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for dept in all_departments %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ dept.dep_name }}</h6>
+                            </div>
+                            <div>
+                                <a href="{% url 'edit_department' dept.pk %}" class="btn btn-sm btn-outline-secondary me-1">Edit</a>
+                                <a href="{% url 'delete_department' dept.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center p-3 text-muted">No departments configured yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctors Panel -->
+        <div class="col-md-6">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-secondary text-white fw-bold">Manage Active Doctors</div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for doc in all_doctors %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div class="d-flex align-items-center">
+                                {% if doc.doc_image %}
+                                <img src="{{ doc.doc_image.url }}" class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;" alt="Dr. {{ doc.doc_name }}">
+                                {% else %}
+                                <!-- Crash-safe fallback avatar if doctor has no image -->
+                                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px; font-size: 14px; font-weight: bold;">
+                                    {{ doc.doc_name|slice:":2"|upper }}
+                                </div>
+                                {% endif %}
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Dr. {{ doc.doc_name }}</h6>
+                                    <small class="text-muted">{{ doc.doc_spec }}</small>
+                                </div>
+                            </div>
+                            <div>
+                                <a href="{% url 'edit_doctor' doc.pk %}" class="btn btn-sm btn-outline-secondary me-1">Edit</a>
+                                <a href="{% url 'delete_doctor' doc.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center p-3 text-muted">No doctors found in system database.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings Log View -->
+    <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white fw-bold">Recent Patient Appointments</div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Doctor Assigned</th>
+                            <th>Appointment Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in recent_bookings %}
+                        <tr>
+                            <td><strong>{{ booking.p_name }}</strong></td>
+                            <td>{{ booking.p_phone }}</td>
+                            <td>{{ booking.p_email }}</td>
+                            <td>{{ booking.doc_name }}</td>
+                            <td>{{ booking.booking_date }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center p-4 text-muted">No appointments found in the system.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

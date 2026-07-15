@@ -52,13 +52,18 @@
     <a class="nav-link text-white" href="{% url 'contact' %}">Contact Us</a>
   </li>
 
-  <!-- Conditional Login/Logout Options -->
- {% if user.is_authenticated %}
+{% if user.is_authenticated %}
   <li class="nav-item bg-dark rounded px-2 ms-md-3 d-flex align-items-center">
     <span class="nav-link text-warning mb-0">Hello, {{ user.username }}</span>
   </li>
   
-  <!-- FIX: Convert the anchor tag into a POST form submission -->
+  <!-- If the user account is a staff account, show a dashboard link -->
+  {% if user.is_staff %}
+    <li class="nav-item">
+      <a class="nav-link text-info font-weight-bold" href="{% url 'admin_dashboard' %}">Dashboard</a>
+    </li>
+  {% endif %}
+
   <li class="nav-item d-flex align-items-center ms-md-2">
     <form action="{% url 'logout' %}" method="POST" class="d-inline m-0 p-0">
       {% csrf_token %}
@@ -67,8 +72,8 @@
       </button>
     </form>
   </li>
-  
 {% else %}
+
   <li class="nav-item ms-md-3">
     <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
   </li>
